@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | CareScan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --primary: #4361ee;--primary-dark: #3a56d4;--secondary: #7209b7;--accent: #f72585;
+      --success: #4cc9f0;--dark: #212529;--gray: #6c757d;--light-gray: #f8f9fa;--white: #ffffff;
+      --gradient-primary: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+      --gradient-secondary: linear-gradient(135deg, #f72585 0%, #4361ee 100%);
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);--shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.2);--radius: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f8f9ff 0%, #e8edff 50%, #f0f8ff 100%);
+      min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; top: -50%; right: -50%; width: 100%; height: 200%;
+      background: radial-gradient(circle, rgba(67, 97, 238, 0.1) 0%, transparent 50%);
+      animation: float 8s ease-in-out infinite; z-index: -1;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg);} 50% { transform: translateY(-30px) rotate(180deg);} }
+    .header {
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(67,97,238,0.1); padding: 0; box-shadow: var(--shadow-sm);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between; height: 70px;
+    }
+    .logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; transition: var(--transition);}
+    .logo:hover { transform: scale(1.05);}
+    .logo i { font-size: 1.8rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;}
+    .nav-menu { display: flex; list-style: none; gap: 2rem;}
+    .nav-menu a { text-decoration: none; color: var(--dark); font-weight: 500; position: relative; transition: var(--transition); padding: 0.5rem 0;}
+    .nav-menu a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+      background: var(--gradient-primary); transition: width 0.3s ease;
+    }
+    .nav-menu a:hover::after, .nav-menu a.active::after { width: 100%; }
+    .nav-menu a:hover, .nav-menu a.active { color: var(--primary);}
+    .main-container { flex: 1; display: flex; justify-content: center; align-items: center; padding: 2rem; margin-top: 70px; position: relative;}
+    .floating-elements { position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: 0;}
+    .floating-card {
+      position: absolute; background: white; padding: 1rem; border-radius: var(--radius);
+      box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 0.5rem;
+      animation: floatCard 5s ease-in-out infinite; opacity: 0.7;
+    }
+    .floating-card:nth-child(1) { top: 5%; left: 8%; animation-delay: 0s; }
+    .floating-card:nth-child(2) { top: 15%; right: 10%; animation-delay: 2s;}
+    .floating-card:nth-child(3) { bottom: 25%; left: 5%; animation-delay: 1s;}
+    .floating-card:nth-child(4) { bottom: 5%; right: 8%; animation-delay: 3s;}
+    @keyframes floatCard { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-20px) rotate(3deg);} }
+    .floating-card i { font-size: 1.2rem; color: var(--primary);}
+    .floating-card span { font-size: .8rem; font-weight: 600; color: var(--dark);}
+    .signup-container {
+      display: flex; width: 100%; max-width: 1100px; min-height: 700px; background: var(--white);
+      border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      position: relative; z-index: 10; border: 1px solid rgba(67, 97, 238, 0.1);
+    }
+    .welcome-section {
+      flex: 1; background: var(--gradient-primary); color: white;
+      padding: 3rem; display: flex; flex-direction: column; justify-content: center; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .welcome-section::before {
+      content: ''; position: absolute; top: -50%; right: -50%;
+      width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { transform: scale(1);} 50% { transform: scale(1.1);} }
+    .welcome-logo { width: 100px; height: 100px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; position: relative; z-index: 2;}
+    .welcome-logo i { font-size: 3rem; color: white;}
+    .welcome-section h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; position: relative; z-index: 2;}
+    .welcome-section p { font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem; opacity: 0.9; position: relative; z-index: 2;}
+    .welcome-section .login-link { color: white; text-decoration: underline; font-weight: 600; position: relative; z-index: 2;}
+    .welcome-section .login-link:hover { opacity: 0.8;}
+    .form-section {
+      flex: 1.3; padding: 2.5rem; display: flex; flex-direction: column; overflow-y: auto; max-height: 700px;}
+    .form-header { text-align: center; margin-bottom: 2rem;}
+    .form-header h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem;
+      background: var(--gradient-primary); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;}
+    .form-header p { color: var(--gray); font-size: 1rem;}
+    .step-indicator { display: flex; justify-content: center; margin-bottom: 1.5rem;}
+    .step { width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; margin: 0 0.5rem; font-weight: 700; color: var(--gray); transition: var(--transition); position: relative;}
+    .step.active { background: var(--primary); color: white; box-shadow: 0 0 20px rgba(67,97,238,0.3);}
+    .step.completed { background: var(--success); color: white;}
+    .step::after { content: ''; position: absolute; top: 50%; left: 100%; width: 40px; height: 2px; background: #e2e8f0; transform: translateY(-50%);}
+    .step:last-child::after { display: none;}
+    .step.completed::after { background: var(--success);}
+    .progress-bar { height: 4px; background: #e2e8f0; border-radius: 2px; margin: 1.5rem 0; overflow: hidden;}
+    .progress { height: 100%; background: var(--gradient-primary); width: 33%; transition: width 0.5s ease; border-radius: 2px;}
+    .role-selection { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;}
+    .role-card { width: 130px; padding: 1.5rem 1rem; border-radius: var(--radius); text-align: center; cursor: pointer; transition: var(--transition); border: 2px solid #e2e8f0; background: white;}
+    .role-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary);}
+    .role-card.active { border-color: var(--primary); background: linear-gradient(135deg, rgba(67,97,238,0.1), rgba(114,9,183,0.05)); box-shadow: 0 0 20px rgba(67,97,238,0.2);}
+    .role-card i { font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary);}
+    .role-card h3 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--dark); font-weight: 600;}
+    .role-card p { font-size: 0.8rem; color: var(--gray);}
+    .form-container { display: none; animation: fadeInUp 0.5s ease;}
+    .form-container.active { display: block;}
+    @keyframes fadeInUp { from {opacity: 0; transform: translateY(20px);} to {opacity: 1; transform: translateY(0);}}
+    .form-group { margin-bottom: 1.5rem;}
+    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark); font-size: 0.9rem;}
+    .form-group input,.form-group select,.form-group textarea {
+      width: 100%; padding: 0.8rem 1rem; border: 2px solid #e2e8f0; border-radius: var(--radius); font-size: 0.95rem;
+      outline: none; color: var(--dark); transition: var(--transition); background: var(--white); font-family: 'Inter', sans-serif;
+    }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(67,97,238,0.1);}
+    .form-row { display: flex; gap: 1rem;}
+    .form-row .form-group { flex: 1;}
+    .btn { padding: 0.8rem 1.5rem; background: var(--gradient-primary); color: white; border: none; border-radius: var(--radius); font-size: 1rem; cursor: pointer; transition: var(--transition); font-weight: 600; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 0.5rem;}
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(67,97,238,0.3);}
+    .btn-secondary { background: #e2e8f0; color: var(--dark);}
+    .btn-secondary:hover { background: #cbd5e0; box-shadow: 0 4px 15px rgba(0,0,0,0.1);}
+    .form-navigation { display: flex; gap: 1rem; margin-top: 1.5rem;}
+    .form-navigation .btn { flex: 1;}
+    .section-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--primary); text-align: center;}
+    .footer-text { text-align: center; margin-top: 2rem; color: var(--gray); font-size: 0.9rem;}
+    .footer-text a { color: var(--primary); font-weight: 600; text-decoration: none; transition: var(--transition);}
+    .footer-text a:hover { color: var(--primary-dark); text-decoration: underline;}
+
+    /* Enhanced Micro Responsiveness */
+    @media (max-width: 1200px) {
+      .signup-container { max-width: 96vw;}
+      .nav-container { max-width: 100vw; padding: 0 1rem;}
+      .main-container { padding: 1rem;}
+    }
+    @media (max-width: 900px) {
+      .signup-container { flex-direction: column; max-width:95vw; min-height:auto;}
+      .welcome-section, .form-section { padding:1.2rem;}
+      .role-selection { gap:0.5rem;}
+      .floating-card { display:none;}
+      .form-section { max-height:none;}
+    }
+    @media (max-width: 768px) {
+      .nav-menu { display:none;}
+      .signup-container { min-width:98vw;}
+      .main-container, .nav-container { padding:.4rem;}
+      .form-row { flex-direction:column; gap:0;}
+      .welcome-logo { width:70px; height:70px;}
+    }
+    @media (max-width: 480px) {
+      .welcome-section h1 { font-size:1.5rem;}
+      .form-header h2 { font-size:1.1rem;}
+      .form-section { padding:.5rem;}
+      .role-card { width:94px; padding:.8rem .5rem;}
+      .role-card i { font-size:1.4rem;}
+      .step { width:25px; height:25px; font-size:.7rem;}
+      .footer-text { font-size:.8rem;}
+      .main-container { padding:.1rem;}
+      .signup-container { min-width:99vw;}
+      .form-group label { font-size:.85rem;}
+      .form-group input, .form-group select, .form-group textarea { font-size:.85rem; padding:.55rem;}
+    }
+    @media (max-width: 350px) {
+      .signup-container, .main-container, .welcome-section, .form-section { padding:0 !important;}
+      .role-selection { gap:.2rem;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <i class="fas fa-heartbeat"></i>
+        Carescan
+      </a>
+      <nav class="nav-menu">
+        <a href="home.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html" class="active">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+  <div class="main-container">
+    <div class="floating-elements">
+      <div class="floating-card"><i class="fas fa-shield-alt"></i><span>Secure</span></div>
+      <div class="floating-card"><i class="fas fa-user-md"></i><span>Healthcare</span></div>
+      <div class="floating-card"><i class="fas fa-cloud"></i><span>Cloud Storage</span></div>
+      <div class="floating-card"><i class="fas fa-mobile-alt"></i><span>Mobile Ready</span></div>
+    </div>
+    <div class="signup-container">
+      <div class="welcome-section">
+        <div class="welcome-logo"><i class="fas fa-user-plus"></i></div>
+        <h1>Join CareScan</h1>
+        <p>Identify the risks of PD and Secure your health records and access them anytime, anywhere. Join our trusted healthcare network today.</p>
+        <p>Already a member? <a href="login.html" class="login-link">Log in here</a></p>
+      </div>
+      <div class="form-section">
+        <div class="form-header">
+          <h2>Create Your Account</h2>
+          <p>Select your role to get started</p>
+        </div>
+        <div class="step-indicator">
+          <div class="step active">1</div>
+          <div class="step">2</div>
+          <div class="step">3</div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress" id="progress"></div>
+        </div>
+        <div class="role-selection">
+          <div class="role-card" data-role="patient">
+            <i class="fas fa-user-injured"></i>
+            <h3>Patient</h3>
+            <p>Manage records</p>
+          </div>
+          <div class="role-card" data-role="doctor">
+            <i class="fas fa-user-md"></i>
+            <h3>Doctor</h3>
+            <p>Access records</p>
+          </div>
+          <div class="role-card" data-role="hospital_staff">
+            <i class="fas fa-hospital"></i>
+            <h3>Hospital</h3>
+            <p>Manage institution</p>
+          </div>
+        </div>
+        <div class="form-container" id="common-fields">
+          <form id="signup-form">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+              </div>
+              <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm_password" placeholder="Confirm your password" required>
+              </div>
+            </div>
+            <input type="hidden" id="role" name="role">
+            <button type="button" class="btn" id="next-btn">
+              <i class="fas fa-arrow-right"></i>
+              Next
+            </button>
+          </form>
+        </div>
+        <!-- Patient, Doctor, Hospital fields unchanged, as above -->
+        <!-- ... rest of fields as in your original post ... -->
+        <!-- Patient Specific Fields -->
+        <div class="form-container" id="patient-fields">
+          <h3 class="section-title">Patient Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" placeholder="Enter your age" min="1" max="120" required>
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" placeholder="Enter your address">
+          </div>
+          <div class="form-group">
+            <label for="contact_number">Contact Number</label>
+            <input type="tel" id="contact_number" name="contact_number" placeholder="Enter contact number">
+          </div>
+          <div class="form-group">
+            <label for="medical_history">Medical History (comma separated)</label>
+            <textarea id="medical_history" name="medical_history" placeholder="e.g. Diabetes, Hypertension" rows="3"></textarea>
+          </div>
+          <div class="form-navigation">
+            <button type="button" class="btn btn-secondary" id="patient-back-btn">
+              <i class="fas fa-arrow-left"></i>
+              Back
+            </button>
+            <button type="submit" class="btn" form="signup-form">
+              <i class="fas fa-user-plus"></i>
+              Create Account
+            </button>
+          </div>
+        </div>
+        <!-- Doctor Specific Fields -->
+        <div class="form-container" id="doctor-fields">
+          <h3 class="section-title">Doctor Information</h3>
+          <div class="form-group">
+            <label for="license_number">Medical License Number</label>
+            <input type="text" id="license_number" name="license_number" placeholder="Enter your license number" required>
+          </div>
+          <div class="form-group">
+            <label for="specialization">Specialization</label>
+            <input type="text" id="specialization" name="specialization" placeholder="Enter your specialization" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hospital_id">Hospital ID</label>
+              <input type="text" id="hospital_id" name="hospital_id" placeholder="Enter hospital ID" required>
+            </div>
+            <div class="form-group">
+              <label for="experience_years">Years of Experience</label>
+              <input type="number" id="experience_years" name="experience_years" placeholder="Enter years" min="0" max="60">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="doctor_contact">Contact Number</label>
+            <input type="tel" id="doctor_contact" name="contact_number" placeholder="Enter contact number">
+          </div>
+          <div class="form-navigation">
+            <button type="button" class="btn btn-secondary" id="doctor-back-btn">
+              <i class="fas fa-arrow-left"></i>
+              Back
+            </button>
+            <button type="submit" class="btn" form="signup-form">
+              <i class="fas fa-user-plus"></i>
+              Create Account
+            </button>
+          </div>
+        </div>
+        <!-- Hospital Specific Fields -->
+        <div class="form-container" id="hospital-fields">
+          <h3 class="section-title">Hospital Information</h3>
+          <div class="form-group">
+            <label for="hospital_name">Hospital Name</label>
+            <input type="text" id="hospital_name" name="hospital_name" placeholder="Enter hospital name" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="address_line">Address Line</label>
+              <input type="text" id="address_line" name="address_line" placeholder="Street address" required>
+            </div>
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" placeholder="City" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="state">State</label>
+              <input type="text" id="state" name="state" placeholder="State" required>
+            </div>
+            <div class="form-group">
+              <label for="pin_code">PIN Code</label>
+              <input type="text" id="pin_code" name="pin_code" placeholder="PIN code" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hospital_phone">Phone</label>
+              <input type="tel" id="hospital_phone" name="hospital_phone" placeholder="Hospital phone">
+            </div>
+            <div class="form-group">
+              <label for="hospital_email">Email</label>
+              <input type="email" id="hospital_email" name="hospital_email" placeholder="Hospital email">
+            </div>
+          </div>
+          <div class="form-navigation">
+            <button type="button" class="btn btn-secondary" id="hospital-back-btn">
+              <i class="fas fa-arrow-left"></i>
+              Back
+            </button>
+            <button type="submit" class="btn" form="signup-form">
+              <i class="fas fa-user-plus"></i>
+              Create Account
+            </button>
+          </div>
+        </div>
+        <div class="footer-text">
+          Already have an account? <a href="login.html">Log in here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const roleCards = document.querySelectorAll('.role-card');
+      const commonFields = document.getElementById('common-fields');
+      const patientFields = document.getElementById('patient-fields');
+      const doctorFields = document.getElementById('doctor-fields');
+      const hospitalFields = document.getElementById('hospital-fields');
+      const nextBtn = document.getElementById('next-btn');
+      const progressBar = document.getElementById('progress');
+      const steps = document.querySelectorAll('.step');
+      const signupForm = document.getElementById('signup-form');
+      const roleInput = document.getElementById('role');
+      let selectedRole = '';
+      roleCards.forEach(card => {
+        card.addEventListener('click', () => {
+          roleCards.forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          selectedRole = card.dataset.role;
+          roleInput.value = selectedRole;
+          commonFields.classList.add('active');
+          steps[0].classList.add('completed');
+          steps[1].classList.add('active');
+          progressBar.style.width = '66%';
+        });
+      });
+      nextBtn.addEventListener('click', () => {
+        if (!selectedRole) { alert('Please select a role first'); return;}
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm-password').value;
+        if (!name || !email || !phone || !password || !confirmPassword) { alert('Please fill in all required fields'); return;}
+        if (password !== confirmPassword) { alert('Passwords do not match'); return;}
+        commonFields.classList.remove('active');
+        if (selectedRole === 'patient') { patientFields.classList.add('active'); }
+        else if (selectedRole === 'doctor') { doctorFields.classList.add('active'); }
+        else if (selectedRole === 'hospital_staff') { hospitalFields.classList.add('active'); }
+        steps[1].classList.add('completed'); steps[2].classList.add('active'); progressBar.style.width = '100%';
+      });
+      document.getElementById('patient-back-btn').addEventListener('click', () => {
+        patientFields.classList.remove('active');
+        commonFields.classList.add('active');
+        steps[1].classList.add('active'); steps[1].classList.remove('completed'); steps[2].classList.remove('active');
+        progressBar.style.width = '66%';
+      });
+      document.getElementById('doctor-back-btn').addEventListener('click', () => {
+        doctorFields.classList.remove('active');
+        commonFields.classList.add('active');
+        steps[1].classList.add('active'); steps[1].classList.remove('completed'); steps[2].classList.remove('active');
+        progressBar.style.width = '66%';
+      });
+      document.getElementById('hospital-back-btn').addEventListener('click', () => {
+        hospitalFields.classList.remove('active');
+        commonFields.classList.add('active');
+        steps[1].classList.add('active'); steps[1].classList.remove('completed'); steps[2].classList.remove('active');
+        progressBar.style.width = '66%';
+      });
+      signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(signupForm);
+        const data = Object.fromEntries(formData.entries());
+        try {
+          const response = await fetch('/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data) });
+          if (response.ok) {
+            if (selectedRole === 'patient') {
+              window.location.href = '/patientdashboard';
+            } else {
+              alert('Your signup request has been sent for admin approval. You will be notified once approved.');
+              window.location.href = '/login';
+            }
+          } else {
+            const error = await response.text();
+            alert(error);
+          }
+        } catch (err) {
+          console.error('Error submitting form:', err);
+          alert('An error occurred. Please try again.');
+        }
+      });
+      setTimeout(() => {
+        document.querySelector('.signup-container').style.opacity = '1';
+        document.querySelector('.signup-container').style.transform = 'translateY(0)';
+      }, 100);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment | CareScan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ---------- Root Theme ---------- */
+:root {
+  --primary: #4361ee;
+  --secondary: #7209b7;
+  --accent: #f72585;
+  --text: #1c1f24;
+  --muted: #6b7280;
+  --bg: #eef2ff;
+  --white: #ffffff;
+  --radius: 14px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.08);
+  --shadow-md: 0 8px 24px rgba(0,0,0,.12);
+  --transition: .3s cubic-bezier(.4,0,.2,1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 70px;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(67,97,238,.15);
+  display: flex;
+  align-items: center;
+  z-index: 999;
+  transition: .25s;
+}
+.nav-wrap {
+  max-width: 1200px;
+  margin: auto;
+  width: 100%;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+  display: flex; align-items: center; gap: .5rem;
+  text-decoration: none;
+}
+.brand i {
+  font-size: 1.6rem;
+  background: linear-gradient(90deg,var(--primary),var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #333;
+  margin-left: 1.5rem;
+}
+.nav a:hover {
+  color: var(--primary);
+}
+
+/* ---------- Dark Mode ---------- */
+body.dark {
+  background:#0f1220;
+  color:#e0e3f8;
+}
+
+body.dark .header {
+  background: rgba(15,18,32,0.95);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+body.dark .nav a {
+  color:#e0e3f8;
+}
+body.dark .nav a:hover {
+  color:#b9c0ff;
+}
+body.dark .brand {
+  color:#b9c0ff;
+}
+
+/* Form Card - Dark */
+body.dark .form-card {
+  background: rgba(20,22,40,0.8);
+  color: #e0e3f8;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background: #1a1d2b;
+  color: #fff;
+  border-color: #39405a;
+}
+body.dark input:focus,
+body.dark select:focus,
+body.dark textarea:focus {
+  border-color: var(--secondary);
+}
+
+/* Doctor cards - dark */
+body.dark .doctor-card {
+  background:#1a1d2b;
+  color:#fff;
+  border-color:#39405a;
+}
+body.dark .doctor-card.active {
+  background: linear-gradient(135deg,#2e2350,#3a2e67);
+}
+
+/* ---------- Appointment Hero ---------- */
+.hero {
+  padding: 8rem 1.5rem 2rem;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 2.7rem;
+  font-weight: 900;
+  background: linear-gradient(90deg,var(--primary),var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  color: var(--muted);
+  margin-top: .7rem;
+  font-size: 1.1rem;
+}
+
+/* ---------- Appointment Form Card ---------- */
+.form-card {
+  max-width: 650px;
+  margin: 2rem auto;
+  background: rgba(255,255,255,0.85);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(10px);
+  animation: fadeUp .6s ease-out;
+}
+@keyframes fadeUp {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.form-group {
+  margin-bottom: 1.3rem;
+}
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: .4rem;
+  color: var(--text);
+}
+input, select, textarea {
+  width: 100%;
+  padding: .8rem 1rem;
+  border-radius: var(--radius);
+  border: 2px solid #e0e4ff;
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(67,97,238,0.15);
+}
+
+/* ---------- Doctor Cards ---------- */
+.doctor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.doctor-card {
+  background: white;
+  padding: 1rem;
+  border-radius: var(--radius);
+  border: 2px solid #e3e7ff;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.doctor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+.doctor-card.active {
+  border-color: var(--secondary);
+  background: linear-gradient(135deg,#f8f5ff,#f2edff);
+}
+.doctor-card img {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  margin-bottom: .5rem;
+}
+
+/* ---------- Button ---------- */
+.btn-primary {
+  background: linear-gradient(90deg,var(--primary),var(--secondary));
+  color: #fff;
+  padding: .9rem 1.4rem;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  width: 100%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(67,97,238,.3);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:650px){
+  .hero h1 { font-size: 2rem; }
+  .form-card { padding: 1.5rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="nav-wrap">
+    <a href="home.html" class="brand">
+      <i class="fa-solid fa-heart-pulse"></i>CareScan AI
+    </a>
+
+    <nav class="nav">
+      <a href="home.html">Home</a>
+      <a href="Appointment.html" style="color:var(--primary)">Appointments</a>
+      <a href="home.html#modules">Modules</a>
+      <a href="home.html#about">About</a>
+    </nav>
+
+    <!-- Dark Mode Toggle -->
+    <button onclick="toggleDarkMode()" 
+      style="padding:.5rem .8rem; border-radius:10px; border:2px solid var(--primary); 
+      background:white; cursor:pointer; font-size:1.1rem; transition:.3s;">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Book Your Appointment</h1>
+  <p>Choose your doctor, pick a date & time, and schedule a visit with ease.</p>
+</section>
+
+<!-- Appointment Form Card -->
+<div class="form-card">
+
+  <h2 style="text-align:center; margin-bottom:1.5rem; font-weight:800;
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+      Appointment Details
+  </h2>
+
+  <form id="appointmentForm">
+
+    <!-- Patient Name -->
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="Enter your full name" required>
+    </div>
+
+    <!-- Select Doctor -->
+    <div class="form-group">
+      <label>Select Doctor</label>
+
+      <div class="doctor-list">
+        <div class="doctor-card" onclick="selectDoctor(this)">
+          <img src="https://i.pravatar.cc/100?img=12">
+          <h4>Dr. Aditi Rao</h4>
+          <p>Neurologist</p>
+        </div>
+
+        <div class="doctor-card" onclick="selectDoctor(this)">
+          <img src="https://i.pravatar.cc/100?img=35">
+          <h4>Dr. Vikram Shah</h4>
+          <p>Speech Specialist</p>
+        </div>
+
+        <div class="doctor-card" onclick="selectDoctor(this)">
+          <img src="https://i.pravatar.cc/100?img=48">
+          <h4>Dr. Meera Kapoor</h4>
+          <p>General Physician</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Date -->
+    <div class="form-group">
+      <label>Select Date</label>
+      <input type="date" required>
+    </div>
+
+    <!-- Time -->
+    <div class="form-group">
+      <label>Select Time</label>
+      <input type="time" required>
+    </div>
+
+    <!-- Reason -->
+    <div class="form-group">
+      <label>Reason for Appointment</label>
+      <textarea rows="3" placeholder="Describe your concerns..." required></textarea>
+    </div>
+
+    <button class="btn-primary" type="submit">
+      <i class="fa-solid fa-calendar-check"></i> Book Appointment
+    </button>
+
+  </form>
+</div>
+
+<script>
+function selectDoctor(card) {
+  document.querySelectorAll('.doctor-card').forEach(c => c.classList.remove('active'));
+  card.classList.add('active');
+}
+
+function toggleDarkMode() {
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
